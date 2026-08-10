@@ -1,0 +1,377 @@
+html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    text-align: center;
+    
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    
+    background-image: url('../images/chevron.png'); 
+    background-repeat: repeat; 
+    background-attachment: scroll;
+    background-size: 250px 250px;
+    }
+
+    header {
+      background-image:
+        linear-gradient(to bottom,
+        rgba(31, 31, 31, 0.187) 70%,
+        rgb(255, 255, 255) 100%
+        ),
+      url("../images/fondo-index2.jpg");
+
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      height: 70vh;
+
+      font-size: 80px;;
+      text-shadow: 2px 2px 4px black;
+
+      color: white;
+      padding: 200px 0;
+    }
+
+    footer {
+      background-color: #ffffffa8;
+      color: white;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .botones {
+     margin-top: 40px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    }
+
+    .boton {
+      background-color: #158a92c4;
+      color: white;
+
+      width: 180px;
+      height: 180px;
+
+      border-radius: 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .boton:hover {
+      background-color: #107981a1;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .introduccion {
+      font-family: "Lato", sans-serif;
+      font-size: 22px;
+      color: black;
+
+      background-color: white;     
+      padding: 30px;               
+      margin: 80px auto;           
+
+      width: 80%;
+      max-width: 1700px;
+
+      border-radius: 15px;         
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+
+    }
+
+    .barra-titulo {
+      background-color: #158a92;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      font-size: 30px;
+      text-shadow: 3px 3px 2px rgba(0,0,0,0.5);
+
+      color: #ffffff;
+      padding: 100px 0;
+
+      border-radius: 15px;         
+      box-shadow: 15px 15px 5px rgba(0,0,0,0.2);
+
+      align-self: center;
+      width: 850px;
+      height: 50px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .timeline {
+      width: 80%;
+      max-width: 1200px;
+      margin: 50px auto;
+    }
+
+    .evento {
+      display: flex;
+      align-items: normal;
+      min-height: 120px;
+    }
+
+    /* columna de la línea */
+    .linea {
+      position: relative;
+      width: 120px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* círculo con año */
+    .circulo {
+      position: relative;
+
+      width: 100px;
+      min-width: 100px;
+      height: 100px;
+      background-color: #158a92;
+      border-radius: 50%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: rgb(255, 255, 255);
+      font-weight: bold;
+      font-size: 25px;
+      z-index: 1;
+      margin-top: 0;
+
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    /* texto a la derecha */
+    .texto {
+      padding: 30px 30px 30px 50px;
+      text-align: left;
+      position: relative;
+      margin-left: 20px;
+
+      line-height: 1.8;
+      font-family: "Lato", sans-serif;
+      text-shadow: 1px 1px 3px rgba(73, 73, 73, 0.295);
+      font-size: 20px;
+
+      opacity: 0;
+      transform: translateX(60px) scale(0.95);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .texto.visible {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    /* La sombra que "abraza"(? el texto */
+    .texto::after {
+      content: "";
+      position: absolute;
+
+      left: -10px;
+      top: 20px;
+      height: calc(100% - 32px);
+      width: 100%;
+
+      background-image:
+       linear-gradient(
+        to right,
+        #dfdfdf 5%,
+        #ffffff00 70%
+        );  
+      z-index: -1;
+      border-radius: 15px 0 0 15px;
+    }
+
+    /* El { del texto */
+    .texto::before {
+      content: "";
+      position: absolute;
+
+      left: -10px;
+      top: 20px;
+      height: calc(100% - 40px);
+      width: 20px;
+
+      border-left: 4px solid #158a92;
+      border-top: 4px solid #158a92;
+      border-bottom: 4px solid #158a92;
+
+      border-radius: 15px 0 0 15px;
+      filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.4));
+
+    }
+
+    /* La linea que sale del circulo */
+    .circulo::after {
+      content: "";
+
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      width: 13px;              
+      height: 4px;    
+
+      background-color: #158a92;
+      transform: translateY(-50%);
+      box-shadow: 0 4px 4px rgba(0,0,0,0.3);
+    }
+    
+    a {
+      color: #158a92;
+     text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a[href^="#"] {
+      color: #2e8b57;
+      font-weight: bold;
+    }
+
+    .lugar {
+      width: 80%;
+      max-width: 1200px;
+      margin: 80px auto;
+
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .lugar-texto {
+      background: rgba(200,200,200,0.5);
+
+      padding: 40px;
+
+      border-radius: 20px;
+
+      flex: 1;
+
+      text-align: left;
+
+      font-family: "Lato", sans-serif;
+
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .lugar-texto h2{
+      margin-top: 0;
+    }
+
+    .lugar-fotos {
+      flex: 1;
+
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 10px;
+
+      background: rgba(255,255,255,0.4);
+
+      padding: 10px;
+
+      border-radius: 20px;
+    }
+
+    .lugar-fotos img {
+      width: 100%;
+      height: 180px;
+
+      object-fit: cover;
+
+      border-radius: 10px;
+
+      transition: transform 0.3s;
+    }
+
+    .lugar-fotos img:hover {
+      transform: scale(1.15);
+      cursor: pointer;
+    }
+
+    .visor {
+      display: none;
+      position: fixed;
+      z-index: 999;
+
+      left: 0;
+      top: 0;
+
+      width: 100%;
+      height: 100%;
+
+      background: rgba(0,0,0,0.85);
+
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visor img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 30px;
+      right: 50px;
+
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    .flecha {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 50px;
+      color: white;
+      cursor: pointer;
+      padding: 20px;
+      user-select: none;
+    }
+
+    .izquierda {
+      left: 30px;
+    }
+
+    .derecha {
+      right: 30px;
+    }
