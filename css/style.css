@@ -16,7 +16,7 @@ html {
     display: flex;
     flex-direction: column;
     
-    background-image: url('../Images/chevron.png'); 
+    background-image: url("../Images/chevron.png"); 
     background-repeat: repeat; 
     background-attachment: scroll;
     background-size: 250px 250px;
